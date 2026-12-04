@@ -18,11 +18,12 @@
 
 ## 你需要完成的函数
 
-在 `mine.py` 中完成：
+在 `mine.py` 中只完成两个核心函数：
 
 1. `verify_claim(...)`：校验一条事实声明的引用、支持来源和冲突情况。
 2. `review_draft(...)`：检查完整草稿，并返回 `accepted` 或 `abstained`。
-3. `main()`：演示一个有依据的回答和一个证据不足的拒答。
+
+`main()`、测试数据和调用顺序已经预先串好。你可以直接运行 `python mine.py` 观察完整业务流程，不需要自己猜测如何组装证据、请求和模型草稿。
 
 已有类型、函数签名和错误文案是测试契约，不要改名。
 
@@ -98,7 +99,7 @@
 <details>
 <summary>点击查看主流程引导</summary>
 
-先处理模型主动报告的不确定性，再检查重复字段和缺失字段。之后逐条调用 `verify_claim`，把所有失败原因收集起来。
+主流程已经由 `review_draft` 的函数框架和 `main()` 演示串好。你需要补全的是：先处理模型主动报告的不确定性，再检查重复字段和缺失字段，之后逐条调用 `verify_claim` 并收集失败原因。
 
 风险等级只影响最少来源数：
 
@@ -131,12 +132,12 @@ python -m unittest -v test_mine.py
 python mine.py
 ```
 
-建议先阅读 `task.md`、`mine.py` 和 `test_mine.py`。全部测试通过后，再查看 `reference.py`。
+建议先运行 `python mine.py` 看完整流程，再阅读 `task.md`、`mine.py` 和 `test_mine.py`。全部测试通过后，再查看 `reference.py`。
 
 ## 完成标准
 
 - `test_mine.py` 全部通过。
-- `mine.py` 中没有遗留 TODO 或 `NotImplementedError`。
+- `mine.py` 中两个核心函数没有遗留 TODO 或 `NotImplementedError`。
 - 能解释为什么模型置信度不能证明答案正确。
 - 能解释“模型主动表达不确定”和“运行时发现证据不足”的区别。
 - 能解释高风险问题为什么需要更严格的证据门槛。
